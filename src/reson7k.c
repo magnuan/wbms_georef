@@ -1428,7 +1428,7 @@ uint32_t s7k_georef_data( char* databuffer,uint32_t databuffer_len, navdata_t po
                             int32_t ix0 = detection_offset-snippet_10dB_length/2;
                             ix0=LIMIT(ix0,0,len);
                             int32_t ix1 = ix0+snippet_10dB_length;
-                            ix1=LIMIT(ix1,ix0,len);
+                            ix1=LIMIT(ix1,ix0+1,len);
                     
                             acum_pow = 0;
                             
@@ -1506,7 +1506,7 @@ uint32_t s7k_georef_data( char* databuffer,uint32_t databuffer_len, navdata_t po
                 float eff_plen = mbes_eff_plen;
                 if ((sensor_params->snippet_processing_mode == snippet_sum_pow) || (sensor_params->snippet_processing_mode == snippet_10dB_footprint_sum_pow)){
                     // When calculating total snippet energy, the footprint is based on the entire footprint of the snippet, not a sample footprint
-                    eff_plen += len*div_Fs;
+                    eff_plen += snippet_len*div_Fs;
                 }
                 inten *= calc_intensity_range_scaling(outbuf->range[ix_bath],attenuation, sensor_params);
                 inten *= calc_footprint_scaling(outbuf->range[ix_bath], outbuf->aoi[ix_bath],outbuf->teta[ix_bath], eff_plen, sensor_params, /*OUTPUT*/ &(outbuf->footprint[ix_bath]));
