@@ -1299,7 +1299,7 @@ uint32_t wbms_georef_snippet_data( snippet_data_packet_v8_t* snippet_in_v8, navd
 
     for (uint16_t ix_in=0;ix_in<Nin;ix_in++){
         int32_t snippet_len = snippet_length[ix_in];
-        if (ix_in%ix_in_stride==0 && snippet_len>1){
+        if (ix_in%ix_in_stride==0 && snippet_len>=1){
             float sample_number = (bath_version==7)?((float)snippet_detection_ix_int[ix_in]):snippet_detection_ix_float[ix_in];
             float sensor_r   = sample_number*c_div_2Fs;	//Calculate range to each point en meters
             float sensor_t =  sample_number*div_Fs;		//Calculate tx to rx time for each point 
