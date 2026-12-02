@@ -1222,8 +1222,8 @@ uint32_t s7k_georef_data( char* databuffer,uint32_t databuffer_len, navdata_t po
                 //Then we apply our own TVG
                 for (size_t ix=0;ix<Nout;ix++){
                     intensity[ix] *= calc_intensity_range_scaling(beam_range[ix],attenuation, sensor_params);
-                    intensity[ix] *= calc_footprint_scaling(beam_range[ix], aoi[ix_out], beam_angle[ix], mbes_eff_plen, sensor_params, /*OUTPUT*/ &(outbuf->footprint[ix_out]));
-                    intensity[ix] *= calc_ara_scaling(aoi[ix_out], sensor_params);
+                    intensity[ix] *= calc_footprint_scaling(beam_range[ix], aoi[ix], beam_angle[ix], mbes_eff_plen, sensor_params, /*OUTPUT*/ &(outbuf->footprint[ix_out]));
+                    intensity[ix] *= calc_ara_scaling(aoi[ix], sensor_params);
                 }
             }
             else{// If we are not using backscatter from bathy data, just set it to NaN to mark that it is missing

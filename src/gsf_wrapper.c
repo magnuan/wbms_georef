@@ -671,7 +671,7 @@ int32_t gsf_georef_data( char* databuffer,uint32_t databuffer_len, navdata_t pos
         //Compensate intensity for range and AOI
         intensity[ix]  *= calc_intensity_range_scaling(beam_range[ix],attenuation, sensor_params);
         intensity[ix]  *= calc_footprint_scaling(beam_range[ix], aoi[ix], beam_angle[ix],eff_plen , sensor_params, /*OUTPUT*/ &(footprint_area[ix]));
-        intensity[ix]  *= calc_ara_scaling(aoi[ix_out], sensor_params);
+        intensity[ix]  *= calc_ara_scaling(aoi[ix], sensor_params);
         footprint_time[ix] = calc_beam_time_response(beam_range[ix], aoi[ix], beam_angle[ix],eff_plen , sensor_params);
 	}
     variance_model(beam_range, beam_angle,aoi,Nout,nav_droll_dt,nav_dpitch_dt,/*output*/ z_var);
